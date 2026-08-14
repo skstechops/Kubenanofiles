@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: cronjob-del
+
+spec:
+  schedule: "*/5 * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: cleanup
+              image: busybox
+              command:
+                - sh
+                - -c
+                - |
+                  echo "Creating temporary log file"
+                  mkdir -p /tmp/logs
+                  echo "Temporary log" > /tmp/logs/test.log
+                  echo "Deleting log files"
+                  rm -f /tmp/logs/*.log
+                  echo "Files after cleanup:"
+                  ls -l /tmp/logs
+
+          restartPolicy: Never

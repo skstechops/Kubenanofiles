@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: podnamespace
+  namespace: developer
+
+spec: 
+
+  nodeName: ip-172-31-42-32.ec2.internal
+  containers:
+    - name: devoleporweb
+      image: nginx
+

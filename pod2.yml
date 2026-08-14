@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: pod4
+
+spec:
+  nodeName: ip-172-31-42-32.ec2.internal
+  containers:
+    - name: conwebapp3
+      image: alpine
+      command: ["sleep", "3600"]
+    - name: conwebapp4
+      image: alpine 
+      command: ["sleep", "3600"]
+      
